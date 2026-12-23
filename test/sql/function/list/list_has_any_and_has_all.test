@@ -77,6 +77,18 @@ NULL
 1
 1
 
+# A constant build list, with NULL and empty probes before the first lookup
+query III
+SELECT i, list_has_all([1, 2, 2, NULL], ids), ids <@ [1, 2, 2, NULL]
+FROM (VALUES (1, NULL), (2, []), (3, [3]), (4, [1, NULL, 2]), (5, [NULL])) t(i, ids)
+ORDER BY i;
+----
+1	NULL	NULL
+2	true	true
+3	false	false
+4	true	true
+5	true	true
+
 # Test Lists in Lists
 
 statement ok
