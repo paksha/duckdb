@@ -1,0 +1,19 @@
+# name: benchmark/micro/list/list_has_all_constant.benchmark
+# description: Check each row's IDs against a constant list of allowed IDs
+# group: [list]
+
+name list_has_all with a constant list
+group micro
+subgroup list
+
+load
+SET threads=1;
+CREATE TABLE tags AS
+SELECT [i % 2048, (i * 7) % 2048, (i * 17) % 2048] AS ids
+FROM range(50000) t(i);
+
+run
+SELECT count(*) FROM tags WHERE list_has_all(range(1024), ids);
+
+result I
+7689
